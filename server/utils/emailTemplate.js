@@ -100,4 +100,4 @@ const getVerificationEmailTemplate = (verificationUrl, userName) => `
 </html>
 `;
 
-module.export = getVerificationEmailTemplate
+module.exports = {getVerificationEmailTemplate}

@@ -6,7 +6,7 @@ const User = sequelize.define("user", {
     id: {
         type: DataTypes.INTEGER,
         primaryKey: true,
-        allowNull: false,
+        autoIncrement: true
     },
     name: {
         type: DataTypes.STRING,
@@ -30,6 +30,15 @@ const User = sequelize.define("user", {
         allowNull: false,
         
     },
+    //Teacher Attribute
+    school: {
+        type: DataTypes.STRING,
+        allowNull: true
+    },
+    phone: {
+        type: DataTypes.STRING,
+        allowNull: true,
+    },
     isVerified: {
         type: DataTypes.BOOLEAN,
         defaultValue: false,
@@ -40,7 +49,7 @@ const User = sequelize.define("user", {
     beforeCreate: async (user) => {
       if(user.password){
         const salt = await becrypt.genSalt(10)
-        user.password = await becrypt.hash(user.password.salt);
+        user.password = await becrypt.hash(user.password,salt);
       }
     },
     beforeUpdate: async (user) =>{

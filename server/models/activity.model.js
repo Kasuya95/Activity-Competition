@@ -65,4 +65,4 @@ Activity.sync({ force: false}).then(() => {
     console.log('error while creating table activity', error)
 })
 
-export default Activity
+module.exports = Activity

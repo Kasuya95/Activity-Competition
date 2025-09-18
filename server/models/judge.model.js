@@ -1,5 +1,6 @@
 const {DataTypes} = require('sequelize')
 const User = require('./user.model')
+const sequelize = require("./db")
 
 const Judge = User.init({},
 {
@@ -11,7 +12,7 @@ const Judge = User.init({},
         }
     }
 }, {
-    hook: {
+    hooks: {
         beforeCreate: (judge) => {
             judge.type = "judge";
         }

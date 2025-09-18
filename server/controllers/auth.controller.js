@@ -5,6 +5,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const cryto = require("crypto")
 require("dotenv").config();
+const  {sendVerificationEmail}  = require("../utils/email")
 
 //register
 const signUp = async (req,res)=>{
@@ -36,6 +37,7 @@ const signUp = async (req,res)=>{
       email : email,
       password :password,
       type: type,
+      isVerified: false
     }
     if(type === 'teacher'){
       userData.school =school
@@ -52,7 +54,13 @@ const signUp = async (req,res)=>{
         const verification = await db.VerificationToken.create({
           token,userId: user.id, expiredAt:new Date(Date.now() + 24*60*60*1000)
         })
-      } catch(error){}
+        
+        //TODO Send verification email
+        await sendVerificationEmail(user.email,token,user.name);
+        console.log("Verification email sent successfully!")
+      } catch(error){
+        console.error("Error sending verification email",error)
+      }
     } 
     
     res.status(201).send({
@@ -72,7 +80,9 @@ const signUp = async (req,res)=>{
   }
 }
 
-const authController = {};
+const authController = {
+  signUp,
+};
 
 
 

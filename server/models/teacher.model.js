@@ -1,3 +1,4 @@
+const sequelize = require("./db")
 const { DataTypes } = require('sequelize')
 const User = require('./user.model')
 
@@ -11,6 +12,7 @@ const Teacher = User.init({
         allowNull: false,
     }
 }, {
+
     scopes: {
         defaultScope: {
             where: {
@@ -19,7 +21,7 @@ const Teacher = User.init({
         }
     }
 }, {
-    hook: {
+    hooks: {
         beforeCreate: (teacher) => {
             teacher.type = "teacher";
         }

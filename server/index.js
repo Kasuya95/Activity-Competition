@@ -4,9 +4,10 @@ const app = express();
 const dotenv = require("dotenv");
 dotenv.config();
 const PORT = process.env.PORT || 3000;
-
+const NODE_ENV = process.env.NODE_ENV || "development"
 const cors = require("cors");
 const FRONTEND_URL = process.env.FRONTEND_URL
+
 
 // ต้องอยู่ข้างบน .json
 app.use(
@@ -22,13 +23,6 @@ app.use(
 const authRouter = require("./routers/auth.router");
 
 const db = require("./models/index");
-const role = db.Role;
-
-const initRole = () => {
-  role.create({ id: 1, name: "user" });
-  role.create({ id: 2, name: "moderator" });
-  role.create({ id: 3, name: "admin" });
-};
 
 // db.sequelize.sync({ force: true }).then(() => {
 //   initRole();
@@ -39,6 +33,21 @@ const initRole = () => {
 app.use(express.json());
 // tooltip
 app.use(express.urlencoded({ extended: true }));
+
+const initDatabase = async () => {
+  try {
+    await db.sequelize.authenticate();
+    console.log("Database connection established successfully");
+    if (NODE_ENV === "development") {
+      await db.sequelize.sync({ alter: true });
+      console.log("database synced in development mode");
+    }
+  } catch (error) {
+    console.error("unable to connect to database", error);
+  }
+};
+
+initDatabase();
 
 app.get("/", (req, res) => {
   res.send("Restaurant Restful API");

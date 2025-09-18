@@ -4,8 +4,8 @@ const sequelize = require("./db")
 const VerificationToken = sequelize.define("verificationToken",{
     id:{
         type:DataTypes.INTEGER,
-        allowNull : false,
-        primaryKey: true
+        primaryKey: true,
+        autoIncrement:true
     },
     token:{
         type:DataTypes.STRING,
@@ -16,14 +16,14 @@ const VerificationToken = sequelize.define("verificationToken",{
         type:DataTypes.INTEGER,
         allowNull: false,
         references:{
-            model:'User',
+            model:'users',
             key:'id'
         }
     },
-    expiresAt:{
-        type:DataTypes.STRING,
+    expiredAt:{
+        type:DataTypes.DATE,
         allowNull: false
     }
 })
 
-module.export = VerificationToken
+module.exports = VerificationToken
